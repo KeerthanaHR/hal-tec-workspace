@@ -36,3 +36,9 @@ Native fields: `tender`, `part`, `qty`, `product`, `vendor_name`. Each requireme
 
 ## Scope and limitations
 This is the standalone app with an updated offline preview, not a new backend. It supports one product per form and English/Latin text. Vendor evaluation, Excel export, authentication and direct GeM integration are outside this version. Test Adobe Acrobat Reader and the actual GeM upload/download workflow before official use; some PDF processing can flatten interactive fields. Use approved tender information only. The sample is illustrative, not an official tender.
+
+## Vercel deployment
+
+Import this repository with the Flask framework preset and the repository root as the root directory. Connect Neon Postgres to the project through Vercel Storage. Enable the integration for the deployment environment and check that it provides `DATABASE_URL` or `POSTGRES_URL`. Add a secret named `TEC_ACCESS_PASSWORD` in the same environment. Redeploy the latest commit and sign in with username `tec` and that password.
+
+The application creates the tables on the first database request. Forms, issued PDF bytes and evaluations are stored in PostgreSQL. A new cloud database starts empty. The Windows LAN launcher continues to use its local SQLite database. Use separate database credentials for preview deployments if they should have separate records.

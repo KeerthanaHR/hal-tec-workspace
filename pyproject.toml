@@ -1,0 +1,15 @@
+[project]
+name = "hal-tec-workspace"
+version = "1.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pypdf>=5",
+  "PyMuPDF>=1.24",
+  "openpyxl>=3.1",
+  "Flask>=3.1,<4",
+  "psycopg[binary]>=3.2,<4"
+]
+
+[tool.vercel]
+entrypoint = "app:app"
+

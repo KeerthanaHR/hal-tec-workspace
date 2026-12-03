@@ -25,7 +25,7 @@ function evaluation(){
     finally{busy=false;controls.forEach(control=>control.disabled=false)}
   }
   async function post(action,body){
-    const response=await fetch('/api/evaluation/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const response=await (window.tecPost||fetch)('/api/evaluation/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!response.ok)throw Error((await response.json()).error||'Request failed');
     return response;
   }
